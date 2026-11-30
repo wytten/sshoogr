@@ -2,6 +2,9 @@ name: Build
 
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build
@@ -20,7 +23,7 @@ jobs:
             21
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v5  # v6 moved caching to a proprietary component under Gradle's terms of use
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c  # v5.0.2 (v6 moved caching to a proprietary component under Gradle's terms of use)
 
       - name: Build
         run: ./gradlew build
