@@ -33,6 +33,7 @@ package com.aestasit.infrastructure.ssh
 
 import com.aestasit.infrastructure.ssh.dsl.SshDslEngine
 import com.aestasit.infrastructure.ssh.log.SysOutEventLogger
+import com.jcraft.jsch.JSchException
 import org.junit.BeforeClass
 import org.junit.Test
 
@@ -123,6 +124,44 @@ class SshDslTest extends BaseSshTest {
       }
     }
     assert output.contains('whoami')
+  }
+
+  @Test
+  void testKeyFileAsPath() {
+    String output = captureOutput {
+      engine.remoteSession {
+        url = 'user2@localhost:2233'
+        keyFile = testKey.absolutePath
+        exec 'whoami'
+      }
+    }
+    assert output.contains('whoami')
+  }
+
+  @Test
+  void testConnectTimeout() {
+    // Accepts the TCP connection (via the backlog) but never speaks SSH: without a timeout
+    // the handshake would wait forever.
+    new ServerSocket(0, 1, InetAddress.loopbackAddress).withCloseable { silent ->
+      SshOptions timeoutOptions = new SshOptions()
+      timeoutOptions.with {
+        defaultHost = '127.0.0.1'
+        defaultPort = silent.localPort
+        defaultUser = 'user1'
+        defaultPassword = '123456'
+        trustUnknownHosts = true
+        connectTimeout = 500
+      }
+      long start = System.currentTimeMillis()
+      try {
+        new SshDslEngine(timeoutOptions).remoteSession {
+          exec 'whoami'
+        }
+        org.junit.Assert.fail('Should time out connecting to a silent server')
+      } catch (JSchException e) {
+        assert System.currentTimeMillis() - start < 10000
+      }
+    }
   }
 
   @Test

@@ -312,7 +312,8 @@ tunnel(7070, '1.2.3.4', 8080) {
 The following list gives an overview of the available configuration options:
 
  - `defaultHost`, `defaultUser`, `defaultPassword`, `defaultPort` (defaults to 22) - Default host, user name, password or port to use in remote connection in case they are not specified in some other way (through `url`, `host`, `port`, `user` or `password` properties inside the `remoteSession` method).
- - `defaultKeyFile` - Default key file to use in remote connection in case it is not specified through the `keyFile` property inside the `remoteSession` method.
+ - `defaultKeyFile` - Default key file to use in remote connection in case it is not specified through the `keyFile` property inside the `remoteSession` method. `keyFile` accepts either a `File` or a path string.
+ - `connectTimeout` (defaults to 0) - Number of milliseconds to wait for the connection and SSH handshake. If it is set to 0, then library will wait forever.
  - `failOnError` (defaults to true) - If set to true, failed remote commands and file operations will throw an exception.
  - `verbose` (defaults to false) - If set to true, the library produces more debug output.
  - `trustUnknownHosts` (defaults to false) - If set to true, host keys are not verified at all. Only use this for throwaway hosts.

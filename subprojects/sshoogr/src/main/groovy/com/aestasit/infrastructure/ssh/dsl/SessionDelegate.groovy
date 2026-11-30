@@ -124,7 +124,11 @@ class SessionDelegate {
           logger.info(">>> Connecting to $host")
         }
 
-        session.connect()
+        if (options.connectTimeout > 0) {
+          session.connect(options.connectTimeout)
+        } else {
+          session.connect()
+        }
       }
     } finally {
       changed = false
@@ -199,9 +203,11 @@ class SessionDelegate {
     this.port = port
   }
 
-  void setKeyFile(File keyFile) {
-    this.changed = changed || (this.keyFile != keyFile)
-    this.keyFile = keyFile
+  /** @param keyFile a {@link File} or a path (e.g. a String, handy from Jenkins pipelines) */
+  void setKeyFile(Object keyFile) {
+    File file = keyFile as File // Groovy turns a String path into a File; null stays null
+    this.changed = changed || (this.keyFile != file)
+    this.keyFile = file
   }
 
   ////////////////////////////////////////////////////////////////////////////////////////////////

@@ -183,6 +183,10 @@ class DefaultSsh {
   static void setDefaultKeyFile(File key) {
     options.defaultKeyFile = key
   }
+
+  static void setConnectTimeout(int millis) {
+    options.connectTimeout = millis
+  }
   
   static void setDefaultHost(String host) {
     options.defaultHost = host

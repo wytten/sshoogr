@@ -37,6 +37,8 @@ class SshOptions extends CommonOptions {
   String defaultPassPhrase           = null
   String defaultPassword             = null
   int defaultPort                    = 22
+  // Milliseconds to wait for the connection and SSH handshake; 0 waits forever.
+  int connectTimeout                 = 0
   boolean trustUnknownHosts          = false
   // Consulted when trustUnknownHosts is false; set to null to skip loading it.
   File knownHostsFile                = new File(System.getProperty('user.home'), '.ssh/known_hosts')
